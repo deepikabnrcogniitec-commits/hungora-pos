@@ -25,6 +25,38 @@ The first start prints a setup link in the terminal. Open it, then choose **Set 
 
 `npm run seed` does the same from the terminal: it creates the sample in an empty database and prints random passwords once, or tops up a sample that is already there. It stops if the database holds a real restaurant.
 
+## Run Backend & Frontend Separately
+
+If running together causes memory issues, run them in separate terminals:
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+npm run dev
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+$env:NODE_OPTIONS="--max-old-space-size=4096"  # Windows PowerShell
+npm run dev
+```
+
+Then open http://localhost:5173
+
+## Demo Credentials
+
+After running `npm run seed`, use these credentials to login:
+
+| Role | Username | Password |
+|------|----------|----------|
+| Owner | owner | Admin@123 |
+| Manager | manager | Admin@123 |
+| Cashier | cashier | Admin@123 |
+| Waiter | waiter | Admin@123 |
+| Kitchen | kitchen | Admin@123 |
+| Inventory | stock | Admin@123 |
+
 `backend/.env` is only created when it does not exist. An existing one is left alone.
 
 ## Commands
