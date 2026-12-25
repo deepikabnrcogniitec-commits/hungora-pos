@@ -1,0 +1,23 @@
+{
+  "name": "h-smart-serve",
+  "private": true,
+  "version": "1.0.0",
+  "description": "H-smart Serve by Hungora: restaurant POS, billing and kitchen display",
+  "scripts": {
+    "setup": "npm --prefix backend ci && npm --prefix frontend ci && npm --prefix backend run setup:env",
+    "db": "docker compose up -d --wait",
+    "dev": "concurrently -k -n api,web -c blue,yellow \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "test": "npm --prefix backend test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,20 @@
+const router = require('express').Router();
+const c = require('../controllers/dashboardController');
+const { protect } = require('../middleware/auth');
+const { requirePermission: can, PERMISSIONS: P } = require('../middleware/roleCheck');
+const validate = require('../middleware/validate');
+const { z, range, ymd } = require('../validators/common');
+
+router.use(protect);
+const view = can(P.VIEW_DASHBOARD);
+const overview = [view, validate({ query: z.object(range) }), c.overview];
+router.get('/', ...overview);
+router.get('/stats', ...overview);
+router.get('/trend', can(P.VIEW_REPORTS), validate({ query: z.object({ group: z.enum(['day', 'week', 'month']).default('day') }) }), c.trend);
+router.get('/running-orders', can(P.VIEW_ORDERS), c.runningOrders);
+router.get('/online-orders', can(P.VIEW_ONLINE_ORDERS), c.onlineOrders);
+const day = validate({ query: z.object({ date: ymd.optional() }) });
+router.get('/sales/daily', can(P.VIEW_REPORTS), day, c.daily);
+router.get('/sales/weekly', can(P.VIEW_REPORTS), day, c.weekly);
+router.get('/sales/monthly', can(P.VIEW_REPORTS), day, c.monthly);
+module.exports = router;
